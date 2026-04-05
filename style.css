@@ -452,3 +452,18 @@ body.hu-sticky .hu-nav-logo {
   border-radius: 2px;
   font-weight: 700;
 }
+/* =========================
+   A la une
+========================= */
+/* À la une : agrandir sans casser le carousel Bootstrap */
+#carouselALaUne .carousel-inner {
+  min-height: 320px; /* monte à 380 ou 420 si besoin */
+}
+
+#carouselALaUne .carousel-item {
+  min-height: 320px;
+}
+
+#carouselALaUne .placeholder-img {
+  height: 320px;
+}
