@@ -467,3 +467,44 @@ body.hu-sticky .hu-nav-logo {
 #carouselALaUne .placeholder-img {
   height: 320px;
 }
+
+/* =========================
+   Dernieres chroniques
+========================= */
+/* Chroniques grille */
+.chronique-item {
+  display: block;
+  text-align: center;
+  color: inherit;
+}
+
+.chronique-item:hover {
+  color: inherit;
+}
+
+.chronique-item:hover .chronique-img {
+  outline: 2px solid var(--hu-accent);
+}
+
+.chronique-item:hover .chronique-title {
+  color: var(--hu-accent);
+}
+
+.chronique-img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: #333;
+  margin-bottom: 6px;
+}
+
+.chronique-title {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.1;
+}
+
+.chronique-sub {
+  font-size: 0.75rem;
+  color: #aaa;
+}
