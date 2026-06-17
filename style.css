@@ -7,20 +7,29 @@
 }
 
 body {
-  background: #111 url("bg2.jpg") repeat-x top center;
+  background: #111 url("img/bg2.jpg") repeat-x top center;
   color: #ddd;
   font-family: "Roboto Slab", serif;
 }
 
-a { text-decoration: none; color: inherit; }
+a {
+  text-decoration: none;
+  color: inherit;
+}
 
-footer { background: #000; color: #fff; }
-footer a { color: #ccc; }
+footer {
+  background: #000;
+  color: #fff;
+}
+
+footer a {
+  color: #ccc;
+}
 
 .placeholder-img {
   background: #333;
   width: 100%;
-  height: 200px;
+  height: 219px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -97,29 +106,38 @@ footer a { color: #ccc; }
   background: rgba(0, 0, 0, 0.15);
   border-left: 1px solid rgba(255, 255, 255, 0.06);
   color: #e6e6e6;
-  font-weight: 700;
-  font-size: 12px;
+  transition: color 0.2s ease, background-color 0.2s ease;
 }
 
 .hu-social-btn:hover {
   background: rgba(0, 0, 0, 0.28);
+  color: #cdd447;
+}
+
+.hu-social-btn svg {
+  width: 22px;
+  height: 22px;
+  fill: currentColor;
+  display: block;
 }
 
 /* Hero */
 .hu-hero {
-  background:
+  /* background:
     linear-gradient(to bottom, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.65)),
-    url("bg2.jpg") repeat-x center;
+    url("img/bg2.jpg") repeat-x center; */
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
   position: relative;
   z-index: 20;
-  height: 120px;           /* IMPORTANT : vraie hauteur */
+  height: 95px;
+  /* IMPORTANT : vraie hauteur */
   overflow: visible;
 }
 
 .hu-hero-inner {
   position: relative;
-  height: 120px;           /* IMPORTANT : même hauteur */
+  height: 120px;
+  /* IMPORTANT : même hauteur */
   display: flex;
   justify-content: center;
   overflow: visible;
@@ -129,9 +147,11 @@ footer a { color: #ccc; }
 .hu-hero-logo {
   position: absolute;
   left: 50%;
-  bottom: -70px;           /* le fait mordre dans la nav */
+  bottom: -70px;
+  /* le fait mordre dans la nav */
   transform: translateX(-50%);
-  z-index: 25;             /* au-dessus de la nav, sous la topbar */
+  z-index: 25;
+  /* au-dessus de la nav, sous la topbar */
   display: inline-block;
 }
 
@@ -163,8 +183,8 @@ footer a { color: #ccc; }
 /* Search */
 .hu-search-floating {
   position: absolute;
-  top: 108px;
-  left: calc(50% - 570px);
+  top: 7px;
+  left: 160px;
   width: 44px;
   height: 44px;
   display: flex;
@@ -353,7 +373,9 @@ body.hu-sticky .hu-nav-logo {
 /* =========================
    WebTV
 ========================= */
-.hu-webtv-row { margin-top: 8px; }
+.hu-webtv-row {
+  margin-top: 24px;
+}
 
 .webtv-wrapper {
   position: relative;
@@ -374,10 +396,15 @@ body.hu-sticky .hu-nav-logo {
 }
 
 @media (min-width: 768px) {
-  .webtv-item { flex: 0 0 calc(100% / 3); }
+  .webtv-item {
+    flex: 0 0 calc(100% / 3);
+  }
 }
 
-.webtv-link { display: block; color: inherit; }
+.webtv-link {
+  display: block;
+  color: inherit;
+}
 
 .webtv-card {
   position: relative;
@@ -391,12 +418,16 @@ body.hu-sticky .hu-nav-logo {
   transition: transform 0.15s ease;
 }
 
-.webtv-link:hover .webtv-card { transform: translateY(-1px); }
+.webtv-link:hover .webtv-card {
+  transform: translateY(-1px);
+}
 
 .webtv-link:hover .webtv-card::after {
   content: "";
   position: absolute;
-  left: 0; right: 0; bottom: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
   height: 3px;
   background: var(--hu-accent);
 }
@@ -409,8 +440,16 @@ body.hu-sticky .hu-nav-logo {
   flex: 1;
 }
 
-.webtv-text h5 { margin: 0 0 0.25rem 0; font-size: 0.95rem; }
-.webtv-text p { margin: 0; font-size: 0.8rem; color: #aaa; }
+.webtv-text h5 {
+  margin: 0 0 0.25rem 0;
+  font-size: 0.95rem;
+}
+
+.webtv-text p {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #aaa;
+}
 
 .webtv-img {
   flex: 0 0 140px;
@@ -419,7 +458,12 @@ body.hu-sticky .hu-nav-logo {
   justify-content: center;
   background: #333;
 }
-.webtv-img img { width: 100%; height: 100%; object-fit: cover; }
+
+.webtv-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
 
 .webtv-arrow {
   position: absolute;
@@ -438,8 +482,13 @@ body.hu-sticky .hu-nav-logo {
   display: block;
 }
 
-.webtv-arrow-left { left: -10px; }
-.webtv-arrow-right { right: -10px; }
+.webtv-arrow-left {
+  left: -10px;
+}
+
+.webtv-arrow-right {
+  right: -10px;
+}
 
 .badge-tv {
   display: inline-block;
@@ -452,12 +501,14 @@ body.hu-sticky .hu-nav-logo {
   border-radius: 2px;
   font-weight: 700;
 }
+
 /* =========================
    A la une
 ========================= */
 /* À la une : agrandir sans casser le carousel Bootstrap */
 #carouselALaUne .carousel-inner {
-  min-height: 320px; /* monte à 380 ou 420 si besoin */
+  min-height: 320px;
+  /* monte à 380 ou 420 si besoin */
 }
 
 #carouselALaUne .carousel-item {
@@ -507,4 +558,38 @@ body.hu-sticky .hu-nav-logo {
 .chronique-sub {
   font-size: 0.75rem;
   color: #aaa;
+}
+
+/* Voir plus */
+.see-more-wrap {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 2rem;
+}
+
+.btn-see-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(0, 0, 0, 0.15);
+  color: #e6e6e6;
+  font-family: "Roboto Slab", serif;
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 10px 18px;
+  border: none;
+  transition: background 0.15s, color 0.15s;
+}
+
+.btn-see-more:hover {
+  background: var(--hu-accent);
+  color: #000;
+}
+
+@media (min-width: 1200px) {
+  h2 {
+    font-size: 1.29rem;
+  }
 }
