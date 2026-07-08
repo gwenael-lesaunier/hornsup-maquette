@@ -1,0 +1,253 @@
+/* =========================
+       Base / Globals
+    ========================= */
+:root {
+    --hu-accent: #cdd447;
+}
+
+/* =========================
+       articles Page
+    ========================= */
+.articles-wrapper {
+    background: #161616;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 2px;
+    padding: 2rem;
+    margin-top: 2rem;
+    margin-bottom: 3rem;
+}
+
+/* Titre page */
+.articles-page-title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #fff;
+    margin-bottom: 1.5rem;
+}
+
+/* Filtre alphabétique */
+.alpha-filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0;
+    margin-bottom: 1.5rem;
+}
+
+.alpha-filter a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 36px;
+    height: 36px;
+    padding: 0 6px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #ccc;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    margin-right: -1px;
+    margin-bottom: -1px;
+    background: #1a1a1a;
+    letter-spacing: 0.5px;
+    transition: background 0.15s, color 0.15s;
+    cursor: pointer;
+}
+
+.alpha-filter a:hover {
+    background: rgba(205, 212, 71, 0.15);
+    color: var(--hu-accent);
+    z-index: 1;
+    position: relative;
+}
+
+.alpha-filter a.active {
+    background: var(--hu-accent);
+    color: #000;
+    z-index: 2;
+    position: relative;
+}
+
+/* Ligne filtres */
+.filters-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 0;
+    /* border-top: 1px solid rgba(255, 255, 255, 0.07);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07); */
+    margin-bottom: 2rem;
+}
+
+.filters-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #777;
+    margin-right: 0.5rem;
+}
+
+.filter-group {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.filter-group label {
+    font-size: 0.75rem;
+    color: #888;
+    white-space: nowrap;
+}
+
+.filter-group select {
+    background: #222;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #ccc;
+    font-family: "Roboto Slab", serif;
+    font-size: 0.75rem;
+    padding: 5px 28px 5px 8px;
+    border-radius: 2px;
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath fill='%23888' d='M0 0l5 6 5-6z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 8px center;
+    cursor: pointer;
+    transition: border-color 0.15s;
+}
+
+.filter-group select:hover {
+    border-color: var(--hu-accent);
+}
+
+.filter-group select:focus {
+    outline: none;
+    border-color: var(--hu-accent);
+}
+
+/* Grille articles */
+.articles-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.5rem 1.2rem;
+}
+
+@media (max-width: 1200px) {
+    .articles-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+@media (max-width: 992px) {
+    .articles-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 576px) {
+    .articles-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+.art-card {
+    display: block;
+    color: inherit;
+    cursor: pointer;
+}
+
+.art-card:hover {
+    color: inherit;
+}
+
+.art-thumb {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background: #2a2a2a;
+    margin-bottom: 0.6rem;
+    overflow: hidden;
+}
+
+.art-thumb-placeholder {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #222 0%, #2e2e2e 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #444;
+    font-size: 2rem;
+}
+
+.art-card:hover .art-thumb {
+    outline: 2px solid var(--hu-accent);
+}
+
+.badge-type {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    background: rgba(0, 0, 0, 0.72);
+    color: var(--hu-accent);
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 3px 7px;
+}
+
+.art-artist {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.1;
+    margin-bottom: 2px;
+}
+
+.art-card:hover .art-artist {
+    color: var(--hu-accent);
+}
+
+.art-album {
+    font-size: 0.72rem;
+    color: #aaa;
+    letter-spacing: 0.5px;
+    margin-bottom: 2px;
+}
+
+.art-date {
+    font-size: 0.7rem;
+    color: var(--hu-accent);
+    font-weight: 700;
+}
+
+/* Charger plus */
+.load-more-wrap {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 2rem;
+}
+
+.btn-load-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--hu-accent);
+    color: #000;
+    font-family: "Roboto Slab", serif;
+    font-weight: 700;
+    font-size: 0.8rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 10px 18px;
+    border: none;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+}
+
+.btn-load-more:hover {
+    background: #dce050;
+}
