@@ -1,0 +1,293 @@
+/* =========================
+   WebTV
+========================= */
+:root {
+  --hu-accent: #cdd447;
+  --webtv-bg: #111111;
+  --webtv-panel: #161616;
+  --webtv-panel-2: #f1f1f1;
+  --webtv-panel-3: #dedede;
+  --webtv-text: #ece8dd;
+  --webtv-muted: #a7a7a7;
+  --webtv-border: rgba(255, 255, 255, 0.08);
+}
+
+/* Page shell */
+.webtv-page {
+  background: #1a1a1a;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  margin-top: 2rem;
+  margin-bottom: 3rem;
+  overflow: hidden;
+}
+
+/* Head */
+.webtv-head {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  background: #222;
+  min-height: 76px;
+}
+
+.webtv-title {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 0 1.5rem;
+  color: #fff;
+  font-size: 2rem;
+  font-weight: 300;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.webtv-back {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 110px;
+  background: var(--hu-accent);
+  color: #111;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.webtv-back:hover {
+  color: #111;
+  filter: brightness(1.05);
+}
+
+/* Main logo filter row */
+.webtv-logo-filter {
+  display: grid;
+  grid-template-columns: 110px repeat(auto-fit, minmax(86px, 1fr));
+  background: var(--webtv-panel-2);
+  border-bottom: 1px solid #d6d6d6;
+}
+
+.webtv-logo-filter a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 82px;
+  border-right: 1px solid #d6d6d6;
+  color: #222;
+  padding: 0.4rem;
+  background: transparent;
+}
+
+.webtv-logo-filter a:first-child {
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 1.35rem;
+  letter-spacing: 1px;
+}
+
+.webtv-logo-filter a img {
+  max-width: 72px;
+  max-height: 44px;
+  object-fit: contain;
+  display: block;
+}
+
+.webtv-logo-filter a.active {
+  position: relative;
+  background: #fff;
+}
+
+.webtv-logo-filter a.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 5px;
+  background: var(--hu-accent);
+}
+
+/* Secondary nav */
+.webtv-subnav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0;
+  padding: 0.75rem 1rem 1rem;
+  background: #e7e7e7;
+  border-bottom: 1px solid #d4d4d4;
+}
+
+.webtv-subnav a {
+  color: #222;
+  font-size: 0.95rem;
+  padding: 0.25rem 0.7rem;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.webtv-subnav a.active {
+  color: #a6ab2e;
+  font-weight: 700;
+}
+
+/* Grid */
+.webtv-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  padding: 2rem;
+  background: #171717;
+}
+
+/* Card */
+.webtv-card {
+  display: block;
+  color: inherit;
+}
+
+.webtv-card:hover {
+  color: inherit;
+}
+
+.webtv-card-large {
+  background: #222;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.webtv-thumb {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #2a2a2a;
+  overflow: hidden;
+}
+
+.webtv-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.webtv-play {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: rgba(255, 255, 255, 0.95);
+  font-size: 3.2rem;
+  line-height: 1;
+  text-shadow: 0 0 12px rgba(0, 0, 0, 0.5);
+  pointer-events: none;
+}
+
+.webtv-meta {
+  padding: 1rem 1rem 1.1rem;
+  background: linear-gradient(to bottom, #1f1f1f, #181818);
+}
+
+.webtv-author {
+  display: inline-block;
+  color: var(--hu-accent);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-right: 0.5rem;
+}
+
+.webtv-date {
+  color: #d8d8d8;
+  font-size: 0.78rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.webtv-card-title {
+  margin: 0.55rem 0 0;
+  color: #fff;
+  font-size: 1.6rem;
+  line-height: 1.05;
+  font-weight: 700;
+}
+
+/* Hover */
+.webtv-card:hover .webtv-card-title {
+  color: var(--hu-accent);
+}
+
+.webtv-card:hover .webtv-thumb {
+  outline: 2px solid rgba(205, 212, 71, 0.55);
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  .webtv-title {
+    font-size: 1.7rem;
+  }
+
+  .webtv-logo-filter {
+    grid-template-columns: 90px repeat(auto-fit, minmax(78px, 1fr));
+  }
+
+  .webtv-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .webtv-card-title {
+    font-size: 1.45rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .webtv-page {
+    margin-top: 1rem;
+  }
+
+  .webtv-head {
+    min-height: 64px;
+  }
+
+  .webtv-title {
+    font-size: 1.35rem;
+    padding: 0 1rem;
+  }
+
+  .webtv-back {
+    width: 92px;
+    font-size: 0.8rem;
+  }
+
+  .webtv-logo-filter {
+    grid-template-columns: 1fr;
+  }
+
+  .webtv-logo-filter a {
+    min-height: 64px;
+  }
+
+  .webtv-logo-filter a:first-child {
+    font-size: 1.1rem;
+  }
+
+  .webtv-subnav {
+    justify-content: flex-start;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  .webtv-grid {
+    padding: 1rem;
+  }
+
+  .webtv-card-title {
+    font-size: 1.2rem;
+  }
+
+  .webtv-play {
+    font-size: 2.4rem;
+  }
+}
